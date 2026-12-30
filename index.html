@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Airdrop hunter</title>
+<meta name="claude:search" content="A personal airdrop farming tracker: score new crypto projects for airdrop potential, track each farm through watching, farming, snapshot, claim and cash-out stages, and work through a daily task list. A metro-line diagram at the top shows how many projects sit at each stage. Offers one-tap starter picks with official links and includes a playbook on finding airdrops early, wallet safety and selling plans. Also called a points program tracker or airdrop checklist.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1116);--ink:light-dark(#111,#f2f4f7);--soft:light-dark(#5b616b,#a3abb7);--line:light-dark(#e4e6ea,#262c36);--card:light-dark(#f6f7f9,#161a22);--red:#e6261f;--blue:#0a5cff;--amber:#ffb400;--green:#00a05a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(20px,3vw,40px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-weight:800;font-size:clamp(32px,6vw,52px);line-height:1.05;margin:0 0 6px}
+h2{font-weight:800;font-size:clamp(24px,3.6vw,32px);line-height:1.1;margin:0 0 12px}
+h3{font-weight:800;font-size:19px;margin:0 0 6px;line-height:1.25}
+p{margin:0 0 12px;max-width:68ch}
+a{color:var(--blue)}
+.lead{color:var(--soft);font-size:17px}
+#metro{display:block;width:100%;height:170px;margin-top:8px}
+#metro text{font:600 13px Figtree,sans-serif;fill:var(--ink)}
+#metro .n{font:800 15px Figtree,sans-serif;fill:#fff}
+#metro g{cursor:pointer}
+#metro g:focus-visible circle{stroke:var(--blue);stroke-width:5}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:2px;background:var(--line);border-block:2px solid var(--line)}
+.fig{background:var(--bg);padding:14px 16px}
+.fig b{display:block;font-size:clamp(26px,4vw,36px);font-weight:800;line-height:1.1}
+.fig span{color:var(--soft);font-size:14px}
+.fig.pos b{color:var(--green)}.fig.neg b{color:var(--red)}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--ink);display:flex;gap:4px;overflow-x:auto;padding-inline:max(5vw,16px)}
+nav a{flex:none;padding:12px 14px;font-weight:800;color:var(--soft);text-decoration:none;border-bottom:4px solid transparent;min-height:44px}
+nav a[aria-current=page]{color:var(--ink);border-color:var(--red)}
+button,.btn{font:600 16px Figtree,sans-serif;min-height:44px;padding:8px 16px;border-radius:22px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer}
+button.pri{background:var(--ink);color:var(--bg)}
+button.sm{min-height:36px;padding:4px 12px;font-size:14px}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+input,select,textarea{font:16px Figtree,sans-serif;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:10px;padding:9px 11px;min-height:44px;width:100%}
+textarea{min-height:90px;resize:vertical}
+label{display:block;font-weight:600;font-size:15px}
+label small{display:block;font-weight:400;color:var(--soft);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.card{background:var(--card);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.card .top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.meta{color:var(--soft);font-size:14px}
+.lk{display:inline-flex;align-items:center;min-height:44px;padding:6px 14px;border-radius:22px;border:2px solid var(--blue);color:var(--blue);background:var(--bg);font-weight:600;font-size:15px;text-decoration:none}
+.lk:hover{background:var(--blue);color:#fff}
+.lks{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;padding:3px 10px;border-radius:20px;background:var(--bg);border:2px solid var(--line);white-space:nowrap}
+.dot{width:10px;height:10px;border-radius:50%;flex:none}
+.score{font-weight:800;font-size:22px;line-height:1;text-align:right;white-space:nowrap}
+.score small{display:block;font-size:12px;font-weight:600;color:var(--soft)}
+.tasks{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.tasks label{display:flex;gap:10px;align-items:center;font-weight:500;min-height:44px;padding:4px 0;cursor:pointer}
+.tasks input{width:22px;height:22px;min-height:0;flex:none;accent-color:var(--green)}
+.tasks .on span{text-decoration:line-through;color:var(--soft)}
+.checks{display:grid;gap:4px}
+.checks label{display:flex;gap:12px;align-items:flex-start;font-weight:500;padding:8px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.checks input{width:22px;height:22px;min-height:0;flex:none;margin-top:2px;accent-color:var(--ink)}
+.checks .pts{margin-left:auto;font-weight:800;white-space:nowrap}
+.flags input{accent-color:var(--red)}.flags .pts{color:var(--red)}
+.verdict{border-radius:14px;padding:20px;color:#fff;background:var(--blue)}
+.verdict b{font-size:clamp(44px,8vw,64px);font-weight:800;line-height:1;display:block}
+.verdict h3{font-size:24px;margin-top:6px}
+.empty{border:2px dashed var(--line);border-radius:14px;padding:28px;text-align:center}
+.empty p{margin-inline:auto}
+.filters{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px}
+.filters button{flex:none}
+.filters button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.guide{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:28px 40px}
+.guide section{border-top:6px solid var(--c,var(--ink));padding-top:12px}
+.guide ul,.guide ol{margin:0 0 12px;padding-left:20px}
+.guide li{margin-bottom:6px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:2px;background:var(--line);margin-bottom:28px}
+.steps div{background:var(--bg);padding:14px}
+.steps b{display:block;font-size:20px;font-weight:800}
+dialog{border:0;border-radius:18px;padding:0;width:min(640px,calc(100vw - 24px));max-height:calc(100vh - 24px);background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:#0009}
+dialog form{padding:20px;display:grid;gap:14px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px}
+.warn{background:light-dark(#fff4d6,#2b2410);border-left:6px solid var(--amber);padding:10px 14px;border-radius:8px;font-size:15px}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:24px;display:none;gap:12px;align-items:center;z-index:20;max-width:calc(100vw - 32px)}
+#toast button{border-color:var(--bg);color:var(--bg);background:transparent}
+footer{color:var(--soft);font-size:14px;border-top:2px solid var(--line)}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:no-preference){.card{transition:opacity .2s}}
+</style>
+</head>
+<body>
+<header class="band" style="padding-bottom:8px">
+  <div class="wrap">
+    <h1>Airdrop hunter</h1>
+    <p class="lead">Find projects before their token, farm them on a schedule, and cash out on a plan. Tap a station to see the farms at that stage.</p>
+    <svg id="metro" role="img" aria-label="Farms at each stage"></svg>
+  </div>
+</header>
+<div class="figs" id="figs"></div>
+<nav id="nav">
+  <a href="#today">Today</a><a href="#farms">My farms</a><a href="#check">Check a project</a><a href="#playbook">Playbook</a>
+</nav>
+
+<main>
+<section class="band" id="v-today"><div class="wrap">
+  <div class="row" style="justify-content:space-between;margin-bottom:12px"><h2 style="margin:0">Today's farming run</h2><span class="meta" id="todayDate"></span></div>
+  <div id="todayList" class="grid"></div>
+  <div class="starters" style="margin-top:28px"></div>
+  <div id="soon" style="margin-top:28px"></div>
+  <div id="quick" style="margin-top:28px"></div>
+</div></section>
+
+<section class="band" id="v-farms" hidden><div class="wrap">
+  <div class="row" style="justify-content:space-between;margin-bottom:12px"><h2 style="margin:0">My farms</h2><button class="pri" id="addBtn" type="button">Add a farm</button></div>
+  <div class="row" style="margin-bottom:10px"><input id="q" type="search" placeholder="Search farms, chains, notes" aria-label="Search farms" style="max-width:420px"></div>
+  <div class="starters" style="margin-bottom:20px"></div>
+  <div class="filters" id="filters"></div>
+  <div id="farmList" class="grid" style="margin-top:12px"></div>
+</div></section>
+
+<section class="band" id="v-check" hidden><div class="wrap">
+  <h2>Is this project worth farming?</h2>
+  <p class="lead">Tick what you can confirm from the project's own site, docs and funding news. Unsure means unticked.</p>
+  <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:28px">
+    <div>
+      <label for="k-name">Project name<input id="k-name" placeholder="e.g. a new perp DEX"></label>
+      <h3 style="margin-top:18px">Signals</h3>
+      <div class="checks" id="k-crit"></div>
+      <h3 style="margin-top:18px">Red flags</h3>
+      <div class="checks flags" id="k-flags"></div>
+    </div>
+    <div>
+      <div class="verdict" id="k-verdict"></div>
+      <div class="row" style="margin-top:14px"><button class="pri" type="button" id="k-save">Save as a farm</button><button type="button" id="k-reset">Clear</button></div>
+      <p class="meta" style="margin-top:14px">The score ranks your options; it predicts nothing. Most points programs pay little or nothing, so spend time, not money you need.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="v-playbook" hidden><div class="wrap">
+  <h2>Catch airdrops early: the playbook</h2>
+  <p class="lead">Early means farming a project after it raises money and before it announces a token. These are the habits that work and the ones that get wallets drained or filtered.</p>
+  <div class="steps">
+    <div><b>Find</b>Recently funded projects with no token yet</div>
+    <div><b>Check</b>Score it here; skip anything with a red flag</div>
+    <div><b>Farm</b>Real use, a little every week, for months</div>
+    <div><b>Claim</b>From the official site only, before the window shuts</div>
+    <div><b>Cash out</b>Sell on the plan you wrote before the claim</div>
+  </div>
+  <div class="guide">
+    <section style="--c:var(--blue)">
+      <h3>Look where money goes in before the token comes out</h3>
+      <ul>
+        <li><b>Funding trackers.</b> <a href="https://defillama.com/raises">DefiLlama raises</a> and <a href="https://cryptorank.io/funding-rounds">CryptoRank funding rounds</a> list new raises daily. A protocol that raised $10M+ from known funds and has no token is the best starting point.</li>
+        <li><b>The project's docs.</b> Search them for "points", "season", "XP", "rewards" or "early user". A live points program is the clearest public hint.</li>
+        <li><b>New chains and L2s.</b> Their ecosystem pages list young apps; new chains often reward early users of the chain and its apps.</li>
+        <li><b>X and Discord.</b> Make an X list of founders and researchers who cover new protocols; turn on notifications for official announcement channels only.</li>
+        <li><b>Airdrop listing sites</b> are useful for ideas, but by the time a project appears there it is crowded, and some listings are paid or fake. Always confirm on the official site.</li>
+      </ul>
+    </section>
+    <section style="--c:var(--red)">
+      <h3>Projects reward real, steady use, not a burst before the snapshot</h3>
+      <ul>
+        <li>Activity across many separate weeks and months counts for more than many transactions in one day.</li>
+        <li>Use several features: swap, provide liquidity, bridge, stake, vote. Keep deposits in for weeks, not hours.</li>
+        <li>Early beats big. Farming in the first months usually earns more than a larger deposit later.</li>
+        <li>Testnets and quest platforms reward effort rather than capital, which suits a small budget.</li>
+        <li>Snapshots are usually taken before they are announced, so the work has to be done already.</li>
+      </ul>
+    </section>
+    <section style="--c:var(--ink)">
+      <h3>Run one or two real wallets, never a farm of fake ones</h3>
+      <p>Projects look for clusters of wallets funded from the same source and doing the same things, and exclude them; Arbitrum excluded clusters it found in 2023 under its published criteria. Splitting one person's activity across many wallets also breaks most programs' terms. One or two wallets with genuine, varied history do better and keep you on the right side of the rules.</p>
+    </section>
+    <section style="--c:var(--amber)">
+      <h3>Your safety rules come before any reward</h3>
+      <ul>
+        <li>Farm from a separate wallet that holds only what farming needs. Keep savings in another.</li>
+        <li>Your seed phrase stays on paper. No site, form, chat, support agent or app (this one included) ever needs it.</li>
+        <li>Open projects from bookmarks of their official site. Never from links in DMs, replies, ads or "claim now" messages: fake claim pages are how most farmers lose funds.</li>
+        <li>No real airdrop makes you pay to claim or to "unlock" it.</li>
+        <li>Read what you sign. Reject unlimited approvals and "permit" requests from sites you did not open yourself, and revoke old approvals monthly at <a href="https://revoke.cash">revoke.cash</a>.</li>
+      </ul>
+    </section>
+    <section style="--c:var(--green)">
+      <h3>Fit it into weekday evenings on your phone</h3>
+      <ol>
+        <li><b>Daily, about 15 minutes.</b> Open Today and tick off what is due.</li>
+        <li><b>Weekly, about an hour.</b> Run three new candidates through Check, log fees in each farm, and move stages.</li>
+        <li><b>Monthly.</b> Compare spent against received. Drop farms with no news for three months or a score under 50.</li>
+      </ol>
+      <p>On a phone, use a wallet app with a built-in browser (MetaMask, Rabby, Phantom and OKX Wallet all have one) and keep each project's official site bookmarked inside it. Prefer low-fee networks so gas does not eat the reward.</p>
+    </section>
+    <section style="--c:var(--blue)">
+      <h3>Decide how you sell before you claim</h3>
+      <ul>
+        <li>Many airdropped tokens fall after launch as farmers sell. Write your plan in the farm, for example sell half at claim and hold the rest with a price to exit.</li>
+        <li>Claim windows often close after weeks or a few months. Put the deadline in the farm so it shows on Today.</li>
+        <li>Claim only from the official site, then move tokens to an exchange that lists them if you sell.</li>
+        <li>Record what you received in each farm. That gives you your real return and a record for taxes.</li>
+      </ul>
+    </section>
+  </div>
+</div></section>
+</main>
+
+<footer class="band"><div class="wrap" id="saveNote">Loading your farms…</div></footer>
+
+<dialog id="dlg">
+  <form id="form" method="dialog">
+    <div class="row" style="justify-content:space-between"><h2 style="margin:0" id="f-title">Add a farm</h2><button type="button" class="sm" id="f-close">Close</button></div>
+    <label for="f-name">Project name<input id="f-name" required></label>
+    <div class="two">
+      <label for="f-cat">Type<select id="f-cat"></select></label>
+      <label for="f-chain">Chain<input id="f-chain" placeholder="e.g. Solana, Base"></label>
+      <label for="f-stage">Stage<select id="f-stage"></select></label>
+      <label for="f-cad">How often<select id="f-cad"><option value="daily">Daily</option><option value="weekly">Weekly</option><option value="monthly">Monthly</option><option value="once">One time</option></select></label>
+    </div>
+    <label for="f-tasks">Tasks<small>One per line, e.g. "Swap on the DEX", "Check in on the quest page"</small><textarea id="f-tasks"></textarea></label>
+    <label for="f-link">Official link<small>The site you checked yourself. Must start with https://</small><input id="f-link" type="url" inputmode="url" placeholder="https://"></label>
+    <label for="f-wallet">Wallet label<small>A name such as "Farm wallet". Never a seed phrase or private key.</small><input id="f-wallet"></label>
+    <div class="two">
+      <label for="f-spent">Spent so far (USD)<small>Fees, gas, deposits lost</small><input id="f-spent" type="number" inputmode="decimal" min="0" step="0.01"></label>
+      <label for="f-got">Received (USD)<small>Value when you sold or claimed</small><input id="f-got" type="number" inputmode="decimal" min="0" step="0.01"></label>
+      <label for="f-dead">Deadline<small>Season end, snapshot or claim window</small><input id="f-dead" type="date"></label>
+    </div>
+    <label for="f-sell">Sell plan<input id="f-sell" placeholder="e.g. Sell 50% at claim, rest if price doubles"></label>
+    <label for="f-notes">Notes<textarea id="f-notes"></textarea></label>
+    <details><summary style="font-weight:700;cursor:pointer;min-height:44px;display:flex;align-items:center">Score <span id="f-score" style="margin-left:8px"></span></summary>
+      <div class="checks" id="f-crit"></div><div class="checks flags" id="f-flags"></div>
+    </details>
+    <div class="row" style="justify-content:space-between"><button type="button" id="f-del" class="sm" style="border-color:var(--red);color:var(--red)">Delete farm</button><button class="pri" type="submit" id="f-save">Save farm</button></div>
+  </form>
+</dialog>
+<div id="toast" role="status"><span id="toastMsg"></span><button type="button" class="sm" id="toastBtn">Undo</button></div>
+
+<script>
+{
+const $=s=>document.getElementById(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
+const dayNum=s=>{const [y,m,d]=s.split('-').map(Number);return Date.UTC(y,m-1,d)/864e5};
+const since=s=>s?dayNum(today())-dayNum(s):Infinity;
+const usd=n=>(n<0?'−':'')+'$'+Math.abs(n).toLocaleString('en-US',{maximumFractionDigits:n%1?2:0});
+const safeUrl=u=>/^https:\/\//i.test(u||'')?u:'';
+const fmtDate=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'})};
+
+const STAGES=[
+ {k:'watch',n:'Watching',s:'Watch',c:'var(--blue)'},
+ {k:'farm',n:'Farming',s:'Farm',c:'var(--red)'},
+ {k:'snap',n:'Snapshot taken',s:'Snapshot',c:'var(--amber)'},
+ {k:'claim',n:'Claimable',s:'Claim',c:'var(--green)'},
+ {k:'done',n:'Cashed out',s:'Cashed',c:'var(--ink)'},
+ {k:'drop',n:'Dropped',s:'Dropped',c:'var(--soft)'}];
+const ST=Object.fromEntries(STAGES.map(s=>[s.k,s]));
+const CATS=['Points program','Testnet','Mainnet usage','Quests and social','Retroactive bet'];
+const CRIT=[
+ {k:'notoken',p:20,t:'No token yet',d:'No token launched or trading anywhere'},
+ {k:'funded',p:20,t:'Raised serious money',d:'About $10M+ from known funds, per a funding tracker or their own post'},
+ {k:'points',p:15,t:'Points, seasons or a stated reward plan',d:'In the official docs or announcements, not rumours'},
+ {k:'early',p:15,t:'Still early',d:'Small user count or TVL, not yet on every airdrop list'},
+ {k:'useful',p:10,t:'A product you would use anyway',d:'It works today and does something real'},
+ {k:'cheap',p:10,t:'Cheap to farm',d:'A few dollars a month in fees, or free testnet'},
+ {k:'legit',p:10,t:'Public team, audits, official docs',d:'Audit reports and named people behind it'}];
+const FLAGS=[
+ {k:'seed',hard:1,t:'Asks for a seed phrase or private key',d:'Always a scam'},
+ {k:'pay',hard:1,t:'Must pay to join or claim',d:'Fee to unlock, buy an NFT to qualify, "gas deposit"'},
+ {k:'dm',hard:1,t:'You only found it through a DM, reply or ad',d:'Find the official site yourself first'},
+ {k:'anon',p:20,t:'Anonymous team, no funding, no audit'},
+ {k:'lock',p:15,t:'Needs a large deposit locked for months'}];
+
+function score(c){
+  c=c||{};let s=0;for(const x of CRIT)if(c[x.k])s+=x.p;
+  let hard=false;for(const x of FLAGS)if(c[x.k]){if(x.hard)hard=true;else s-=x.p}
+  s=Math.max(0,s);
+  const tier=hard?{n:'Skip it',d:'A red flag like this means a scam or a trap. Do not connect a wallet.',c:'var(--red)',st:'drop',cad:'once'}
+   :s>=70?{n:'Farm it steadily',d:'Strong signals. Add it, farm a little every day or two, and log your fees.',c:'var(--green)',st:'farm',cad:'daily'}
+   :s>=50?{n:'Farm it lightly',d:'Worth a weekly visit. Keep costs low until a points program or raise is confirmed.',c:'var(--blue)',st:'farm',cad:'weekly'}
+   :s>=30?{n:'Watch it',d:'Not enough yet. Check back when they raise money or announce points.',c:'#7a5a00',st:'watch',cad:'monthly'}
+   :{n:'Skip for now',d:'Too few signs of a reward to spend your time on it yet.',c:'var(--soft)',st:'watch',cad:'monthly'};
+  return {s:hard?0:s,hard,tier};
+}
+
+// ---------- storage ----------
+const LS='airdrop-hunter-v1';
+let items=[],mode='local',db=null,base=null;
+const loadLocal=()=>{try{return JSON.parse(localStorage.getItem(LS)||'[]')}catch(e){return []}};
+const saveLocal=()=>{try{localStorage.setItem(LS,JSON.stringify(items))}catch(e){}};
+items=loadLocal();
+const chains={};
+function writeDoc(p,del){
+  saveLocal();
+  if(mode!=='db')return;
+  const run=()=>(del?db.doc(base+'/'+p.id).delete():db.doc(base+'/'+p.id).set(JSON.parse(JSON.stringify(p)))).catch(e=>toast('Could not save to your account. Try again.'));
+  chains[p.id]=(chains[p.id]||Promise.resolve()).then(run,run);
+}
+function put(p){p.updated=Date.now();const i=items.findIndex(x=>x.id===p.id);if(i<0)items.push(p);else items[i]=p;writeDoc(p);render()}
+function remove(id){const p=items.find(x=>x.id===id);if(!p)return;items=items.filter(x=>x.id!==id);writeDoc(p,true);render();toast('Deleted '+p.name,()=>put(p))}
+
+// ---------- toast ----------
+let tt;
+function toast(msg,undo){$('toastMsg').textContent=msg;const b=$('toastBtn');b.hidden=!undo;b.onclick=()=>{undo&&undo();$('toast').style.display='none'};$('toast').style.display='flex';clearTimeout(tt);tt=setTimeout(()=>$('toast').style.display='none',6000)}
+
+// ---------- metro ----------
+let filter='all';
+const svg=$('metro');
+function drawMetro(){
+  const W=svg.clientWidth||360,y1=44,y2=110,bx=W*.4,bend=y2-y1;
+  const Y=x=>x<=bx?y1:x>=bx+bend?y2:y1+(x-bx);
+  const pts=(a,b)=>{const p=[[a,Y(a)]];for(const k of [bx,bx+bend])if(k>a&&k<b)p.push([k,Y(k)]);p.push([b,Y(b)]);return p.map(q=>q.join(',')).join(' ')};
+  const st=STAGES.slice(0,5),xs=[.07,.27,.6,.78,.93].map(f=>f*W);
+  const cnt=k=>items.filter(i=>i.stage===k).length;
+  let h='';
+  h+=`<polyline points="${pts(0,xs[0])}" fill="none" stroke="var(--line)" stroke-width="12" stroke-linecap="round"/>`;
+  st.forEach((s,i)=>{const b=i<4?xs[i+1]:W;h+=`<polyline points="${pts(xs[i],b)}" fill="none" stroke="${s.c}" stroke-width="12" stroke-linejoin="round" stroke-linecap="round"/>`});
+  st.forEach((s,i)=>{const x=xs[i],y=Y(x),n=cnt(s.k);
+    h+=`<g tabindex="0" role="button" data-st="${s.k}" aria-label="${s.n}: ${n}"><circle cx="${x}" cy="${y}" r="19" fill="${s.c}" stroke="var(--bg)" stroke-width="4"/><text class="n" x="${x}" y="${y+5}" text-anchor="middle" style="fill:${s.k==='done'?'var(--bg)':'#fff'}">${n}</text><text x="${x}" y="${y+40}" text-anchor="middle">${s.s}</text></g>`});
+  svg.innerHTML=h;
+}
+const roMetro=new ResizeObserver(drawMetro);roMetro.observe(svg);
+svg.addEventListener('click',e=>{const g=e.target.closest('g[data-st]');if(g){filter=g.dataset.st;location.hash='farms';render()}});
+svg.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){const g=e.target.closest('g[data-st]');if(g){e.preventDefault();filter=g.dataset.st;location.hash='farms';render()}}});
+
+// ---------- due logic ----------
+const GAP={daily:1,weekly:7,monthly:30,once:Infinity};
+const tasksOf=p=>(p.tasks||[]).filter(Boolean);
+function isDue(p){if(p.stage!=='farm')return false;return p.last===today()||since(p.last)>=GAP[p.cad||'weekly']}
+const doneToday=(p,t)=>p.done&&p.done[t]===today();
+const allDone=p=>{const t=tasksOf(p);return t.length?t.every(x=>doneToday(p,x)):p.last===today()};
+
+// ---------- render ----------
+function figs(){
+  const farm=items.filter(i=>i.stage==='farm').length,due=items.filter(i=>isDue(i)&&!allDone(i)).length;
+  const sp=items.reduce((a,i)=>a+(+i.spent||0),0),got=items.reduce((a,i)=>a+(+i.got||0),0),net=got-sp;
+  const dl=items.filter(i=>i.dead&&since(i.dead)<=0&&!['done','drop'].includes(i.stage)).sort((a,b)=>a.dead<b.dead?-1:1)[0];
+  $('figs').innerHTML=[
+   ['',farm,'farms active'],['',due,'due today'],['',usd(sp),'spent'],['',usd(got),'received'],[net>0?'pos':net<0?'neg':'',usd(net),'net'],
+   ['',dl?(-since(dl.dead)===0?'Today':-since(dl.dead)+'d'):'—',dl?'until '+esc(dl.name)+' deadline':'no deadlines set']
+  ].map(([c,b,s])=>`<div class="fig ${c}"><b>${typeof b==='number'?b:esc(b)}</b><span>${s}</span></div>`).join('');
+}
+function chip(k){const s=ST[k]||ST.watch;return `<span class="chip"><span class="dot" style="background:${s.c}"></span>${s.n}</span>`}
+function scoreBox(p){if(!p.crit||!Object.keys(p.crit).length)return `<div class="score" style="color:var(--soft)">—<small>Not scored</small></div>`;const r=score(p.crit);return `<div class="score" style="color:${r.tier.c}">${r.s}<small>${r.tier.n}</small></div>`}
+function farmLinks(p){
+  const st=STARTERS.find(x=>x.starter===p.starter),out=[];
+  const u=safeUrl(p.link);if(u&&!(st&&st.links.some(l=>l.u.replace(/\/$/,'')===u.replace(/\/$/,''))))out.push({t:'Official site',u});
+  if(st)out.push(...st.links);return out}
+const lkHtml=ls=>ls.length?`<div class="lks">${ls.map(l=>`<a class="lk" href="${esc(l.u)}" rel="noopener" target="_blank">${esc(l.t)}</a>`).join('')}</div>`:'';
+function linkHtml(p){return lkHtml(farmLinks(p))}
+function deadTxt(p){if(!p.dead)return '';const d=-since(p.dead);return d<0?`deadline passed ${fmtDate(p.dead)}`:d===0?'<b style="color:var(--red)">deadline today</b>':d<=14?`<b style="color:var(--red)">${d} days left</b>`:`deadline ${fmtDate(p.dead)}`}
+
+function renderToday(){
+  const d=new Date();$('todayDate').textContent=d.toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'});
+  const due=items.filter(isDue).sort((a,b)=>allDone(a)-allDone(b)||score(b.crit).s-score(a.crit).s);
+  const el=$('todayList');
+  if(!items.length){el.style.display='block';el.innerHTML=`<div class="empty"><h3>No farms yet</h3><p>Start with one project. Run it through the checker, and if it scores well, save it with the tasks you will repeat.</p><div class="row" style="justify-content:center"><button class="pri" type="button" data-go="check">Check a project</button><button type="button" data-add>Add a farm directly</button></div></div>`}
+  else if(!due.length){el.style.display='block';el.innerHTML=`<div class="empty"><h3>Nothing due today</h3><p>Every active farm is up to date. Use the time to check a new candidate.</p><button type="button" data-go="check">Check a project</button></div>`}
+  else{el.style.display='';el.innerHTML=due.map(p=>{const t=tasksOf(p),fin=allDone(p);
+    return `<article class="card" style="${fin?'opacity:.6':''}"><div class="top"><div><h3>${esc(p.name)}</h3><div class="meta">${esc(p.chain||'')}${p.chain?' · ':''}${esc(p.cad||'weekly')}${p.wallet?' · '+esc(p.wallet):''}</div></div>${scoreBox(p)}</div>
+    ${t.length?`<ul class="tasks">${t.map((x,i)=>`<li><label class="${doneToday(p,x)?'on':''}"><input type="checkbox" data-task="${esc(p.id)}" data-i="${i}" ${doneToday(p,x)?'checked':''}><span>${esc(x)}</span></label></li>`).join('')}</ul>`
+     :`<button type="button" data-done="${esc(p.id)}" ${fin?'disabled':''}>${fin?'Done today':'Mark done'}</button>`}
+    ${linkHtml(p)}<div class="row meta">${p.dead?'<span>'+deadTxt(p)+'</span>':''}<button type="button" class="sm" data-edit="${esc(p.id)}" style="margin-left:auto">Edit</button></div></article>`}).join('')}
+  const soon=items.filter(i=>i.dead&&since(i.dead)<=0&&-since(i.dead)<=30&&!['done','drop'].includes(i.stage)).sort((a,b)=>a.dead<b.dead?-1:1);
+  const claim=items.filter(i=>i.stage==='claim');
+  $('soon').innerHTML=(soon.length||claim.length)?`<h3>Coming up</h3><div class="grid">${[...new Set([...claim,...soon])].map(p=>`<div class="card"><div class="top"><b>${esc(p.name)}</b>${chip(p.stage)}</div><div class="meta">${p.dead?deadTxt(p):'claim window open'}${p.sell?' · plan: '+esc(p.sell):''}</div></div>`).join('')}</div>`:'';
+}
+function renderFarms(){
+  const counts=k=>items.filter(i=>k==='all'||i.stage===k).length;
+  $('filters').innerHTML=[{k:'all',n:'All'},...STAGES].map(s=>`<button type="button" class="sm" data-f="${s.k}" aria-pressed="${filter===s.k}">${s.n} ${counts(s.k)}</button>`).join('');
+  const q=$('q').value.trim().toLowerCase();
+  const order=Object.fromEntries(STAGES.map((s,i)=>[s.k,i]));
+  const list=items.filter(i=>(filter==='all'||i.stage===filter)&&(!q||[i.name,i.chain,i.notes,i.cat,i.wallet].join(' ').toLowerCase().includes(q)))
+    .sort((a,b)=>order[a.stage]-order[b.stage]||score(b.crit).s-score(a.crit).s);
+  const el=$('farmList');
+  if(!list.length){el.style.display='block';el.innerHTML=`<div class="empty"><p>${items.length?'No farms match.':'Your farms will appear here.'}</p><button class="pri" type="button" data-add>Add a farm</button></div>`;return}
+  el.style.display='';
+  el.innerHTML=list.map(p=>{const net=(+p.got||0)-(+p.spent||0);return `<article class="card"><div class="top"><div><h3>${esc(p.name)}</h3><div class="meta">${esc(p.cat||'')}${p.chain?' · '+esc(p.chain):''} · ${esc(p.cad||'weekly')}</div></div>${scoreBox(p)}</div>
+   <div class="row">${chip(p.stage)}<select aria-label="Move ${esc(p.name)} to stage" data-move="${esc(p.id)}" style="width:auto;min-height:36px;padding:4px 8px;font-size:14px">${STAGES.map(s=>`<option value="${s.k}" ${s.k===p.stage?'selected':''}>${s.n}</option>`).join('')}</select></div>
+   <div class="meta">Spent ${usd(+p.spent||0)} · received ${usd(+p.got||0)} · net <b style="color:${net>0?'var(--green)':net<0?'var(--red)':'inherit'}">${usd(net)}</b>${p.dead?' · '+deadTxt(p):''}</div>
+   ${p.sell?`<div class="meta">Sell plan: ${esc(p.sell)}</div>`:''}${p.notes?`<div class="meta" style="white-space:pre-wrap">${esc(p.notes)}</div>`:''}
+   ${linkHtml(p)}<div class="row"><button type="button" class="sm" data-edit="${esc(p.id)}" style="margin-left:auto">Edit</button></div></article>`}).join('');
+}
+function checks(prefix,vals){
+  const row=(x,flag)=>`<label for="${prefix}-${x.k}"><input type="checkbox" id="${prefix}-${x.k}" data-k="${x.k}" ${vals&&vals[x.k]?'checked':''}><span>${x.t}${x.d?`<small class="meta" style="display:block">${x.d}</small>`:''}</span><span class="pts">${flag?(x.hard?'skip':'−'+x.p):'+'+x.p}</span></label>`;
+  $(prefix+'-crit').innerHTML=CRIT.map(x=>row(x)).join('');
+  $(prefix+'-flags').innerHTML=FLAGS.map(x=>row(x,1)).join('');
+}
+const readChecks=prefix=>{const c={};for(const x of [...CRIT,...FLAGS]){const e=$(prefix+'-'+x.k);if(e&&e.checked)c[x.k]=true}return c};
+function renderVerdict(){const r=score(readChecks('k'));const v=$('k-verdict');v.style.background=r.tier.c;
+  v.innerHTML=`<b>${r.hard?'—':r.s}</b><span>out of 100</span><h3>${r.tier.n}</h3><p style="margin:0">${r.tier.d}</p>`}
+const STARTERS=[
+ {starter:'rialo',name:'Rialo',cat:'Testnet',chain:'Rialo devnet',stage:'farm',cad:'weekly',why:'Free devnet with a live points program. About $20M seed led by Pantera.',
+  links:[{t:'Open Playground',u:'https://playground.rialo.io'},{t:'Rialo website',u:'https://rialo.io'},{t:'Rialo Discord',u:'https://discord.gg/RialoProtocol'}],
+  tasks:['Sign in to the Playground','Request free devnet tokens','Try one sample app','Help out in the official Discord (optional)'],wallet:'Testnet wallet (no real funds)',
+  notes:'Checked 30 Dec 2026: about $20M seed led by Pantera, Coinbase Ventures also in. No token or ticker announced. Playground points are live; how they convert is not published. Tokens using the Rialo name on DEXes are fakes.',
+  crit:{notoken:true,funded:true,points:true,cheap:true,legit:true}},
+ {starter:'arc',name:'Arc (Circle)',cat:'Mainnet usage',chain:'Arc',stage:'farm',cad:'weekly',why:'Circle\'s own chain, mainnet since September 2026, fees paid in USDC. Needs about $5 to $10.',
+  links:[{t:'Arc docs',u:'https://docs.arc.network'},{t:'Connect to Arc',u:'https://docs.arc.network/integrate/connect-to-arc'},{t:'Circle faucet (free test USDC)',u:'https://faucet.circle.com'},{t:'Circle announcement',u:'https://www.circle.com/pressroom/circle-launches-arc-mainnet-an-economic-operating-system-for-the-internet'}],
+  tasks:['Do one real action on an Arc app you have not used yet: swap, small liquidity deposit or transfer','Log any USDC spent in Spent'],wallet:'Farm wallet',
+  notes:'Checked 30 Dec 2026: Circle\'s layer 1, mainnet since Sept 2026, USDC pays gas. Circle minted 10B ARC but has not committed to a public token or an airdrop. A future token may need KYC or exclude some countries. Any Arc claim page is a scam. Start with $5 to $10 of USDC.',
+  crit:{notoken:true,funded:true,useful:true,cheap:true,legit:true}},
+ {starter:'giwa',name:'GIWA (Upbit L2)',cat:'Testnet',chain:'GIWA testnet',stage:'farm',cad:'weekly',why:'Free testnet from the company behind Upbit. The most speculative of the three.',
+  links:[{t:'GIWA faucet',u:'https://faucet.giwa.io'},{t:'GIWA docs',u:'https://docs.giwa.io/giwa-chain/en/terms-and-policies/testnet-terms-of-use'},{t:'Testnet explorer',u:'https://sepolia-explorer.giwa.io'}],
+  tasks:['Get test ETH from a faucet','Move it to the GIWA testnet','Deploy a simple contract or mint a test NFT'],wallet:'Testnet wallet (no real funds)',
+  notes:'Checked 30 Dec 2026 (latest news found: Sept 2026): Upbit\'s Ethereum L2, still on testnet, no token announced. A fake "GIWA mainnet" drained about 766 ETH in Sept 2026. Add the network only from the official site and never send real ETH to a "GIWA mainnet".',
+  crit:{notoken:true,funded:true,cheap:true,legit:true}}];
+function renderStarters(){
+  const left=STARTERS.filter(x=>!items.some(i=>i.starter===x.starter));
+  const html=left.length?`<div class="row" style="justify-content:space-between;margin-bottom:8px"><h3 style="margin:0">Starter picks</h3>${left.length>1?'<button type="button" class="sm" data-starter="all">Add all '+left.length+'</button>':''}</div>
+   <p class="meta">Checked 30 Dec 2026. All free or a few dollars, and none has promised an airdrop. Add each official link yourself from the project's official X account.</p>
+   <div class="grid">${left.map(x=>{const r=score(x.crit);return `<div class="card"><div class="top"><div><h3>${x.name}</h3><div class="meta">${x.cat} · ${x.cad}</div></div><div class="score" style="color:${r.tier.c}">${r.s}<small>${r.tier.n}</small></div></div><div>${x.why}</div>${lkHtml(x.links)}<button type="button" class="pri" data-starter="${x.starter}">Add to my farms</button></div>`}).join('')}</div>`:'';
+  document.querySelectorAll('.starters').forEach(e=>e.innerHTML=html);
+}
+function addStarters(keys){
+  const added=STARTERS.filter(x=>keys.includes(x.starter)&&!items.some(i=>i.starter===x.starter)).map((x,n)=>{const {why,links,...rest}=x;return {...rest,tasks:[...x.tasks],crit:{...x.crit},id:'f'+Date.now().toString(36)+n+Math.random().toString(36).slice(2,6),created:Date.now(),done:{},spent:0,got:0,last:'',link:x.links[0].u,sell:'',dead:''}});
+  added.forEach(p=>{p.updated=Date.now();items.push(p);writeDoc(p)});render();
+  if(added.length)toast('Added '+added.map(p=>p.name).join(', '),()=>{added.forEach(p=>{items=items.filter(i=>i.id!==p.id);writeDoc(p,true)});render()});
+}
+const TOOLS=[{t:'Revoke old approvals',u:'https://revoke.cash'},{t:'New funding raises (DefiLlama)',u:'https://defillama.com/raises'},{t:'Funding rounds (CryptoRank)',u:'https://cryptorank.io/funding-rounds'}];
+function renderQuick(){
+  const farms=items.filter(i=>!['done','drop'].includes(i.stage)).map(p=>({p,ls:farmLinks(p)})).filter(x=>x.ls.length);
+  $('quick').innerHTML=`<h3>Quick links</h3><p class="meta">Opens in your browser. Bookmark these instead of clicking links people send you.</p>
+   ${farms.map(x=>`<div style="margin-bottom:14px"><b>${esc(x.p.name)}</b>${lkHtml(x.ls)}</div>`).join('')}
+   <div><b>Tools</b>${lkHtml(TOOLS)}</div>`;
+}
+function render(){figs();drawMetro();renderToday();renderFarms();renderStarters();renderQuick()}
+
+// ---------- tabs ----------
+const VIEWS=['today','farms','check','playbook'];
+function route(){const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'today';
+  VIEWS.forEach(k=>$('v-'+k).hidden=k!==v);
+  document.querySelectorAll('#nav a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+v)&&a.setAttribute('aria-current','page'));}
+addEventListener('hashchange',()=>{route();const f=$('figs'),y=f.offsetTop+f.offsetHeight;if(scrollY>y)scrollTo({top:y})});
+
+// ---------- form ----------
+let editId=null;
+const F=['name','cat','chain','stage','cad','tasks','link','wallet','spent','got','dead','sell','notes'];
+$('f-cat').innerHTML=CATS.map(c=>`<option>${c}</option>`).join('');
+$('f-stage').innerHTML=STAGES.map(s=>`<option value="${s.k}">${s.n}</option>`).join('');
+function openForm(p,preset){
+  editId=p?p.id:null;const v=p||preset||{};
+  $('f-title').textContent=p?'Edit farm':'Add a farm';$('f-del').hidden=!p;
+  for(const k of F){const e=$('f-'+k);e.value=k==='tasks'?(v.tasks||[]).join('\n'):(v[k]??'')}
+  if(!v.cat)$('f-cat').value=CATS[0];if(!v.stage)$('f-stage').value='farm';if(!v.cad)$('f-cad').value='weekly';
+  checks('f',v.crit);fScore();
+  $('dlg').showModal();
+}
+function fScore(){const r=score(readChecks('f'));$('f-score').innerHTML=`<b style="color:${r.tier.c}">${r.hard?'—':r.s}</b> · ${r.tier.n}`}
+$('dlg').addEventListener('change',e=>{if(e.target.dataset.k)fScore()});
+$('f-close').onclick=()=>$('dlg').close();
+$('f-del').onclick=()=>{$('dlg').close();remove(editId)};
+$('form').addEventListener('submit',e=>{
+  e.preventDefault();
+  const name=$('f-name').value.trim();if(!name){$('f-name').focus();return}
+  const old=items.find(x=>x.id===editId)||{id:'f'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),created:Date.now(),done:{}};
+  const p={...old};
+  for(const k of F)p[k]=$('f-'+k).value.trim();
+  p.name=name;p.tasks=p.tasks.split('\n').map(s=>s.trim()).filter(Boolean);
+  p.spent=Math.max(0,+p.spent||0);p.got=Math.max(0,+p.got||0);
+  if(p.link&&!safeUrl(p.link)){$('f-link').setCustomValidity('Use the full https:// address');$('f-link').reportValidity();return}
+  p.crit=readChecks('f');
+  $('dlg').close();put(p);toast('Saved '+name);
+});
+$('f-link').addEventListener('input',e=>e.target.setCustomValidity(''));
+
+// ---------- events ----------
+document.addEventListener('click',e=>{
+  const t=e.target.closest('button');if(!t)return;
+  if(t.dataset.go){location.hash=t.dataset.go}
+  else if('add' in t.dataset||t.id==='addBtn')openForm();
+  else if(t.dataset.edit)openForm(items.find(x=>x.id===t.dataset.edit));
+  else if(t.dataset.f){filter=t.dataset.f;renderFarms()}
+  else if(t.dataset.starter)addStarters(t.dataset.starter==='all'?STARTERS.map(x=>x.starter):[t.dataset.starter]);
+  else if(t.dataset.done){const p={...items.find(x=>x.id===t.dataset.done)};if(p.last!==today()){p.prev=p.last||'';p.last=today()}put(p)}
+});
+document.addEventListener('change',e=>{
+  const t=e.target;
+  if(t.dataset.task){const p={...items.find(x=>x.id===t.dataset.task)};const name=tasksOf(p)[+t.dataset.i];p.done={...(p.done||{})};
+    if(t.checked)p.done[name]=today();else delete p.done[name];
+    if(allDone(p)){if(p.last!==today()){p.prev=p.last||'';p.last=today()}}
+    else if(p.last===today())p.last=p.prev||'';
+    put(p)}
+  else if(t.dataset.move){const p={...items.find(x=>x.id===t.dataset.move)};p.stage=t.value;put(p)}
+});
+$('q').addEventListener('input',renderFarms);
+checks('k');renderVerdict();
+document.getElementById('v-check').addEventListener('change',renderVerdict);
+$('k-reset').onclick=()=>{document.querySelectorAll('#v-check input[type=checkbox]').forEach(c=>c.checked=false);$('k-name').value='';renderVerdict()};
+$('k-save').onclick=()=>{const c=readChecks('k'),r=score(c);openForm(null,{name:$('k-name').value.trim(),crit:c,stage:r.tier.st,cad:r.tier.cad})};
+
+// ---------- keep in-progress input across reloads ----------
+const hot=window.claude&&window.claude.hot;
+if(hot){hot.snapshot(()=>({open:$('dlg').open,editId,f:Object.fromEntries(F.map(k=>[k,$('f-'+k).value])),fc:readChecks('f'),kc:readChecks('k'),kn:$('k-name').value,q:$('q').value,filter}));}
+function boot(d){
+  d=d||{};
+  if(d.kc){checks('k',d.kc);$('k-name').value=d.kn||'';renderVerdict()}
+  if(d.q)$('q').value=d.q;if(d.filter)filter=d.filter;
+  route();render();
+  if(d.open){openForm(items.find(x=>x.id===d.editId)||null);for(const k of F)$('f-'+k).value=d.f[k]??'';checks('f',d.fc);fScore();editId=d.editId}
+}
+hot&&hot.ready?hot.ready(boot):boot(hot&&hot.data);
+
+// ---------- account storage ----------
+const note=$('saveNote');
+note.textContent='Saved on this device only until your account storage connects.';
+if(!window.claude||!window.claude.use)note.textContent='Your farms are saved in this browser on this device only. Clearing your browser data deletes them.';
+else (async()=>{
+  try{
+    const [dbx,user]=await Promise.all([window.claude?.use?.('db'),window.claude?.use?.('user')]);
+    if(!dbx||!user){note.textContent='Saved on this device only. Open this page signed in to Claude to keep your farms in your account.';return}
+    const id=await user.id();if(!id){note.textContent='Saved on this device only.';return}
+    db=dbx;base='data/users/'+id;
+    const timer=setTimeout(()=>{note.textContent='Still connecting to your account… your farms are shown from this device meanwhile.'},10000);
+    db.collection(base).onSnapshot(snap=>{
+      clearTimeout(timer);
+      const remote=snap.docs.map(s=>({...s.data()}));
+      if(!remote.length&&snap.metadata&&snap.metadata.fromCache)return;
+      const local=loadLocal();
+      mode='db';
+      if(!remote.length&&local.length){items=local;items.forEach(p=>writeDoc(p))} // move this device's farms into the account once
+      else items=remote;
+      saveLocal();render();
+      note.textContent='Your farms are saved privately in your Claude account and follow you to any device.';
+    },err=>{clearTimeout(timer);note.textContent='Could not reach your account storage, so farms are saved on this device only.'});
+  }catch(e){note.textContent='Saved on this device only.'}
+})();
+}
+</script>
+</body>
+</html>
